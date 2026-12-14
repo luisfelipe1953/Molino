@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18211c">
+  <title>Ubicación · Betania Residencial</title>
+  <meta name="description" content="Dónde queda Betania Residencial en Jamundí y qué tiene cerca: colegios, salud, compras, restaurantes, servicios y recreación.">
+  <link rel="icon" href="/betania-360/img/logo.png">
+  <link rel="stylesheet" href="/portal/betania.css?v=1">
+  <link rel="stylesheet" href="/ubicacion/ubicacion.css?v=2">
+  <script defer src="/betania-3d/data.js"></script>
+  <script defer src="/ubicacion/lugares.js?v=1"></script>
+  <script type="importmap">{ "imports": { "three": "/betania-360/vendor/three/three.module.min.js" } }</script>
+  <script type="module" src="/ubicacion/ubicacion.js?v=3"></script>
+</head>
+<body>
+  <header class="nav-betania" id="inicio">
+    <a class="sello" href="/" target="_top" aria-label="Urbanizadora El Molino, portada de Betania">El Molino<small>Urbanizadora</small></a>
+    <nav aria-label="Navegación principal">
+      <a href="/" target="_top">Recorrido</a>
+      <a href="/#plan" target="_top">Master plan</a>
+      <a href="/ubicacion/" target="_top" aria-current="page">Ubicación</a>
+      <a href="/planos.html" target="_top">Planos</a>
+      <a href="/betania-360/" target="_top" aria-label="Recorrido 360°">360°<span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <!-- El mapa es un atajo visual; el teclado y los lectores usan la lista del panel. -->
+  <div class="mapa" id="mapa" aria-hidden="true"><div class="etiquetas" id="etiquetas"></div></div>
+  <p class="carga" id="carga">Cargando el mapa…</p>
+
+  <main class="panel">
+    <p class="sobrelinea">Ubicación</p>
+    <h1>Betania Residencial</h1>
+    <p class="lugar">Río Claro · Jamundí, Valle del Cauca</p>
+    <div class="acciones">
+      <a class="boton principal" id="como" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="boton" id="waze" target="_blank" rel="noopener">Waze</a>
+    </div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar lugares cercanos"></div>
+    <ul class="lista" id="lista" aria-label="Lugares cercanos"></ul>
+    <p class="nota">Distancias en línea recta desde el centro de Betania.</p>
+    <p class="creditos">Lugares © colaboradores de OpenStreetMap · Imagen © Esri, Maxar, Earthstar Geographics · Relieve: Mapzen Terrain Tiles</p>
+  </main>
+
+  <aside class="detalle" id="detalle" aria-live="polite" hidden>
+    <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">×</button>
+    <p class="tipo" id="d-tipo"></p>
+    <h2 id="d-nombre"></h2>
+    <p id="d-dist"></p>
+    <a class="boton principal" id="d-como" target="_blank" rel="noopener">Cómo llegar desde Betania</a>
+  </aside>
+
+  <div class="controles" aria-label="Controles del mapa" role="group">
+    <button type="button" id="acercar" aria-label="Acercar">+</button>
+    <button type="button" id="alejar" aria-label="Alejar">−</button>
+    <button type="button" id="centrar" aria-label="Volver a Betania"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  </div>
+</body>
+</html>

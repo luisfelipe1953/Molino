@@ -1,0 +1,72 @@
+/* Paleta del logo de Betania: azul #0b4a8b, verde agua #5fd3b8, verde #19b34a, lila #a77bf0 */
+:root{
+  --azul:#0b4a8b; --azul-osc:#08325e; --agua:#5fd3b8; --tinta:#13212f; --gris:#5b6b7a;
+  --disp:#1fa35c; --vend:#e0413a; --res:#f39c12;
+  --vidrio:rgba(255,255,255,.94); --sombra:0 8px 28px rgba(8,30,60,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font:15px/1.45 Inter,system-ui,sans-serif;color:var(--tinta)}
+#mapa{position:fixed;inset:0}
+.cesium-viewer-bottom{left:auto!important;right:8px}
+.ui{position:fixed;z-index:5}
+body.sin-ui .ui{display:none}
+
+.marca{top:14px;left:14px;display:flex;gap:12px;align-items:center;background:var(--vidrio);
+  padding:10px 16px 10px 10px;border-radius:16px;box-shadow:var(--sombra)}
+.marca img{border-radius:12px;display:block}
+.marca h1{margin:0;font:700 19px/1.1 Montserrat,sans-serif;color:var(--azul)}
+.marca p{margin:2px 0 0;font-size:12.5px;color:var(--gris)}
+
+.panel{top:96px;left:14px;width:300px;background:var(--vidrio);border-radius:16px;padding:14px;box-shadow:var(--sombra)}
+.conteo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.conteo button{all:unset;cursor:pointer;border-radius:12px;padding:8px 6px;text-align:center;border:2px solid transparent;
+  background:#f2f5f8;transition:opacity .15s}
+.conteo button[aria-pressed=false]{opacity:.38}
+.conteo button:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.conteo b{display:block;font:700 22px/1 Montserrat,sans-serif}
+.conteo span{font-size:12px;color:var(--gris)}
+.conteo .disponible b{color:var(--disp)} .conteo .vendido b{color:var(--vend)} .conteo .reservado b{color:var(--res)}
+.fila{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;margin:8px 0}
+.fila label{font-size:13px;color:var(--gris)}
+select,input{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid #cfd8e1;background:#fff;color:var(--tinta);width:100%;min-height:40px}
+select:focus-visible,input:focus-visible{outline:2px solid var(--azul);outline-offset:1px}
+.botones{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.botones button{font:600 13px Inter,sans-serif;border:0;border-radius:10px;padding:10px 12px;min-height:40px;
+  background:#e8eef5;color:var(--azul);cursor:pointer;flex:1}
+.botones button[aria-pressed=true]{background:var(--azul);color:#fff}
+.botones button:disabled{opacity:.45;cursor:not-allowed}
+.modo{margin:10px 0 0;font-size:12px;color:var(--gris)}
+
+.ficha{top:14px;right:14px;width:320px;background:#fff;border-radius:18px;box-shadow:var(--sombra);padding:18px 18px 16px}
+.ficha .cerrar{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:26px;color:var(--gris);cursor:pointer;border-radius:10px}
+.ficha h2{margin:0 0 2px;font:700 22px/1.15 Montserrat,sans-serif;color:var(--azul)}
+.ficha .sub{margin:0 0 12px;color:var(--gris);font-size:13.5px}
+.chip{display:inline-block;font:600 12.5px Inter,sans-serif;padding:4px 10px;border-radius:99px;color:#fff;margin-bottom:12px}
+.chip.disponible{background:var(--disp)} .chip.vendido{background:var(--vend)} .chip.reservado{background:var(--res)}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:14px}
+.ficha dt{color:var(--gris)} .ficha dd{margin:0;text-align:right;font-weight:500}
+.ficha .nota{font-size:12px;color:var(--gris);margin:0 0 12px}
+.ficha .cta{display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:600;padding:12px;border-radius:12px}
+.ficha svg{display:block;margin:0 auto 12px}
+
+.aviso{left:50%;transform:translateX(-50%);bottom:56px;background:var(--azul-osc);color:#fff;padding:10px 16px;border-radius:12px;max-width:min(560px,90vw);font-size:13.5px;box-shadow:var(--sombra)}
+.leyenda{left:14px;bottom:10px;margin:0;font-size:11.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);max-width:60vw}
+
+@media (max-width:700px){
+  .marca{left:10px;right:10px;top:10px;padding:8px 12px 8px 8px}
+  .marca img{width:42px;height:42px}
+  .panel{top:auto;bottom:34px;left:10px;right:10px;width:auto;padding:10px}
+  .panel .fila{display:none}
+  .conteo{margin-bottom:8px}
+  .ficha{top:auto;bottom:0;left:0;right:0;width:auto;border-radius:18px 18px 0 0;max-height:70vh;overflow:auto;z-index:6}
+  .leyenda{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.leyenda{color:#fff}
+.secciones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.secciones button{font:600 12.5px Inter,sans-serif;border:1px solid #d4dce5;background:#fff;color:var(--tinta);border-radius:99px;
+  padding:7px 11px;min-height:34px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.secciones button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.secciones button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.secciones button:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+@media (max-width:700px){.secciones{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.secciones button{flex:none}}

@@ -1,0 +1,20 @@
+:root{--azul:#214d42;--azul-osc:#183a31;--tinta:#183c33;--gris:#52645b;--vidrio:#fbfbf6f5;--sombra:0 4px 24px #12231830}
+.marca,.panel,.ficha{border:1px solid #ffffffa1;border-radius:12px}
+.marca{width:300px;padding:9px 12px;gap:10px}.marca img{width:42px;height:42px;border-radius:8px}.marca h1,.ficha h2{font:400 24px/1.1 Georgia,serif;letter-spacing:-.04em}.marca p{font-size:11px}
+.marca a{display:block;color:var(--tinta);text-decoration:none}.marca a:hover h1{text-decoration:underline;text-underline-offset:3px}
+.panel{top:86px;max-height:calc(100dvh - 150px);overflow:auto;padding:13px}
+.panel summary{cursor:pointer;font:600 14px Inter,system-ui,sans-serif;padding:4px;color:var(--azul);list-style:none}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary::after{content:'+';float:right}.panel[open] summary::after{content:'−'}.panel[open] summary{padding-bottom:13px}
+.conteo button{background:#eaece4;border-radius:7px}.conteo b{font-family:Georgia,serif}.conteo .reservado b{color:#935810}.conteo .disponible b{color:#16774c}.conteo .vendido b{color:#b64840}
+.secciones button{min-height:35px;padding-inline:9px}.botones button{background:#e7eae0;border-radius:6px}
+.panel .fila{grid-template-columns:1fr auto;display:grid;gap:6px}.fila label{grid-column:1/-1}
+.fila button{padding:8px 12px;border:0;border-radius:8px;color:white;background:var(--azul);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.ficha{padding-top:20px}.ficha h2{padding-right:17px}.ficha .nota{color:var(--gris);font-size:12px}.ficha .alternativa,.carga a{display:inline-block;font-size:14px;font-weight:600;text-underline-offset:3px;color:var(--azul);margin-top:8px}
+.carga{background:#173c33}.carga a{color:#e1f0c5}.etq{background:#1b4139cf}
+:focus-visible{outline:3px solid #a56522;outline-offset:3px}
+@media(max-width:700px){
+.marca{width:max-content;max-width:calc(100vw - 20px);right:auto}
+.panel{top:auto;bottom:max(18px,env(safe-area-inset-bottom));max-height:calc(100dvh - 108px);padding:10px}
+.panel summary{padding:5px 8px}.ficha{bottom:0;border-radius:16px 16px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}

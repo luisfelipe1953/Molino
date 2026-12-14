@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betania Residencial · Vista 360° con lotes</title>
+<link rel="icon" href="img/logo.png">
+<link href="/portal/betania.css?v=1" rel="stylesheet">
+<script>if (window.top !== window.self) document.documentElement.classList.add('integrado')</script>
+<link href="estilos.css" rel="stylesheet">
+<link href="../portal/visores.css" rel="stylesheet">
+<link href="escena.css?v=16" rel="stylesheet">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="mapa"></div>
+<div id="etiquetas"><span id="lote-activo" class="ui" hidden></span></div>
+
+<div class="carga" id="carga">
+  <div class="carga-contenido">
+    <b>Betania Residencial</b>
+    <span id="carga-txt" role="status">Cargando la vista aérea…</span>
+    <div id="carga-acciones" hidden>
+      <button id="reintentar" type="button">Reintentar</button>
+    </div>
+  </div>
+</div>
+
+<header class="nav-betania ui nav-panorama" id="inicio">
+    <a class="sello" href="/" target="_top" aria-label="Urbanizadora El Molino, portada de Betania">El Molino<small>Urbanizadora</small></a>
+    <nav aria-label="Navegación principal">
+      <a href="/" target="_top">Recorrido</a>
+      <a href="/#plan" target="_top">Master plan</a>
+      <a href="/ubicacion/" target="_top">Ubicación</a>
+      <a href="/planos.html" target="_top">Planos</a>
+      <a href="/betania-360/" target="_top" aria-current="page" aria-label="Recorrido 360°">360°<span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+<header class="marca ui">
+  <div>
+    <a href="/" target="_top" aria-label="Volver a la portada de Betania"><h1>Betania <span>360°</span></h1></a>
+    <p id="tipo-vista">Proyección ilustrativa · Jamundí</p>
+  </div>
+  <button class="buscar" id="b-buscar" type="button" aria-label="Buscar unidades" title="Buscar unidades" aria-expanded="false" aria-controls="buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+</header>
+
+<details class="panel ui">
+  <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>Etapas y capas</span></summary>
+  <form class="fila" id="buscar" autocomplete="off" hidden>
+    <label for="q">Buscar por manzana y lote</label>
+    <input id="q" enterkeyhint="search" placeholder="Ej. 15-7">
+    <button type="submit" aria-label="Ir al lote">Ir →</button>
+  </form>
+  <label class="elegir-zona">
+    <i aria-hidden="true"></i>
+    <select id="secciones" aria-label="Etapa o zona"></select>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+  </label>
+  <div class="conteo" id="conteo" role="group" aria-label="Disponibilidad"></div>
+  <p class="titulo-capas">Mostrar en la vista</p>
+  <div class="botones">
+    <button type="button" id="b-lotes" aria-pressed="true" title="Mostrar u ocultar los lotes">Lotes</button>
+    <button type="button" id="b-casas" aria-pressed="true" title="Mostrar casas en los lotes vendidos (ilustrativas)">Casas</button>
+    <button type="button" id="b-parque" aria-pressed="true" title="Mostrar el parque construido (ilustrativo)">Parque</button>
+    <button type="button" id="b-lugares" aria-pressed="true" title="Mostrar los lugares cercanos sobre la foto">Lugares</button>
+    <button type="button" id="b-girar" aria-pressed="false" title="Girar la vista lentamente">Giro automático</button>
+  </div>
+</details>
+<div class="vistas ui" role="group" aria-label="Comparar el proyecto con la fotografía">
+  <button id="vista-proyecto" type="button" aria-pressed="true">Proyecto 3D</button>
+  <button id="vista-plano" type="button" aria-pressed="false">Plano</button>
+  <button id="vista-foto" type="button" aria-pressed="false">Foto del dron</button>
+  <input id="mezcla-plano" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Mezcla entre la foto y el plano" hidden>
+  <button id="detalle-cancha" type="button" hidden>Girar cancha</button>
+</div>
+<div class="controles ui" role="group" aria-label="Mover la vista">
+  <button type="button" id="brujula" aria-label="Mirar al norte" title="Mirar al norte"><svg viewBox="-14 -14 28 28" aria-hidden="true"><circle r="12.5"/><path d="M0-7 2.6 1h-5.2z" fill="#ef6b5f"/><path d="M0 9 2.6 1h-5.2z" fill="#fff"/><text y="-8" text-anchor="middle">N</text></svg></button>
+  <button type="button" id="b-izq" aria-label="Girar a la izquierda" title="Girar a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+  <button type="button" id="b-der" aria-label="Girar a la derecha" title="Girar a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  <button type="button" id="b-alejar" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+  <button type="button" id="b-acercar" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+  <button type="button" id="b-inicio" aria-label="Reencuadrar a la vista inicial" title="Reencuadrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 1 1 2 6M4.5 5v6h6"/><circle cx="12" cy="12" r="1.5"/></svg></button>
+  <button type="button" id="b-pantalla" aria-label="Pantalla completa" aria-pressed="false" title="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+<p class="ayuda-360 ui" id="ayuda-360">Arrastra para mirar alrededor</p>
+
+<aside class="ficha ui" id="ficha" hidden aria-live="polite">
+  <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar ficha">×</button>
+  <div id="ficha-cuerpo"></div>
+</aside>
+
+<p class="aviso ui" id="aviso" hidden></p>
+<p class="leyenda ui">Foto real del dron, 26 de junio de 2026. Lotes y casas ilustrativos, sujetos a cambios. Distancias en línea recta.</p>
+
+<dialog id="detalle-modelo" aria-labelledby="nombre-modelo">
+  <div class="orbita" tabindex="0" role="region" aria-label="Modelo 3D. Usa las flechas para girarlo y los botones para cambiar el acercamiento."></div>
+  <header class="cabecera-modelo">
+    <div><small>Modelo ilustrativo · Betania</small><h2 id="nombre-modelo"></h2><p class="resumen-modelo" hidden></p></div>
+    <button type="button" data-accion="salir">Volver al dron</button>
+  </header>
+  <div class="cotas" aria-hidden="true"></div>
+  <div class="manejo-modelo">
+    <div class="control-sol" hidden>
+      <button type="button" data-accion="dia" aria-pressed="false" aria-label="Ver el recorrido del sol">▶</button>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <input type="range" min="330" max="1170" step="5" value="600" aria-label="Hora del sol, hoy">
+      <output>10:00</output>
+    </div>
+    <span>Arrastra para girar</span>
+    <button type="button" data-accion="alejar" aria-label="Alejar">−</button>
+    <button type="button" data-accion="acercar" aria-label="Acercar">+</button>
+    <button type="button" data-accion="inicio">Encuadrar</button>
+  </div>
+</dialog>
+<script src="config.js"></script>
+<script src="data360.js"></script>
+<script src="lugares.js"></script>
+<script type="module">
+  import('./app360.js?v=19').catch(error => {
+    console.error(error);
+    document.getElementById('carga').classList.add('carga-error');
+    document.getElementById('carga-txt').textContent = error.code === 'WEBGL_NO_DISPONIBLE'
+      ? 'Esta ventana no pudo iniciar WebGL 2. Prueba el enlace en Chrome o Edge con la aceleración gráfica activada.'
+      : error.code === 'RECURSO_360'
+        ? 'No se pudo cargar el archivo ' + error.recurso + '.'
+        : 'No se pudo iniciar el recorrido 360°.';
+    document.getElementById('reintentar').onclick = () => location.reload();
+    document.getElementById('carga-acciones').hidden = false;
+  });
+</script>
+</body>
+</html>

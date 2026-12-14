@@ -1,0 +1,84 @@
+/* Ubicación de Betania: mapa 3D a pantalla completa y panel de lugares cercanos. */
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#18211c;color:#fff;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+:root{--lima:#d8eda8;--tinta:#153d37;--vidrio:#17201bdb}
+
+.mapa{position:fixed;inset:0;background:linear-gradient(#141c18 0%,#2f3d35 18%,#8f9a8e 42%,#d9d6c9 58%);touch-action:none;cursor:grab}
+.mapa:active{cursor:grabbing}
+.mapa canvas{display:block}
+.mapa::after{content:"";position:absolute;inset:0 0 auto;height:calc(var(--alto-nav) * 1.6);background:linear-gradient(#121915d0,#12191500);pointer-events:none}
+.etiquetas{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.etiquetas>*{position:absolute;left:0;top:0;width:0;height:0}
+.etiquetas .fuera{visibility:hidden}
+
+.icono{display:grid;place-items:center;border-radius:50%;background:var(--c);color:#17201b}
+.icono svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Pines: aparecen en onda desde Betania al terminar el vuelo de llegada. */
+.pin,.betania{border:0;padding:0;background:none;color:#fff;font:inherit;cursor:pointer;pointer-events:auto}
+.pin .icono{position:absolute;left:-12px;bottom:9px;width:24px;height:24px;box-shadow:0 2px 8px #0008,0 0 0 2px #fff;transition:transform .55s var(--curva) var(--retraso,0s),opacity .4s var(--retraso,0s)}
+.pin::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:10px;background:#fff;transition:opacity .4s var(--retraso,0s)}
+.pin span{position:absolute;left:16px;bottom:13px;white-space:nowrap;padding:5px 10px;border-radius:99px;background:#121915e6;font:500 12.5px/1 var(--sans);opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pin:hover,.pin.activo{z-index:2}
+.pin:hover span,.pin.activo span{opacity:1;transform:none}
+.pin.activo .icono{transform:scale(1.3)}
+.pin.oculto{display:none}
+.mapa:not(.listo) .pin .icono{opacity:0;transform:translateY(16px) scale(0)}
+.mapa:not(.listo) .pin::before{opacity:0}
+.betania b{position:absolute;left:0;bottom:14px;transform:translateX(-50%);white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--lima);color:var(--tinta);font:600 13px/1 var(--sans);box-shadow:0 4px 16px #0007}
+.betania::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:14px;background:var(--lima)}
+.ref span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 4px #000,0 0 12px #0009}
+
+/* Panel */
+.panel{position:fixed;z-index:5;left:var(--borde-pagina);top:calc(var(--alto-nav) + 4px);bottom:24px;width:min(360px,34vw);box-sizing:border-box;display:flex;flex-direction:column;gap:14px;padding:22px 20px 14px;border-radius:20px;background:var(--vidrio);border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 50px #0005;animation:entrar-betania .6s var(--curva)}
+.panel>p{margin:0}
+.panel .sobrelinea{color:var(--lima)}
+.panel h1{margin:-6px 0 0;font:400 clamp(28px,2.5vw,38px)/1.05 var(--serif);text-transform:uppercase}
+.panel .lugar{margin-top:-8px;font-size:14px;opacity:.75}
+.acciones{display:flex;gap:8px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:99px;border:1px solid #ffffff66;color:#fff;font:600 14px/1 var(--sans);text-decoration:none;cursor:pointer}
+.boton:hover{background:#ffffff1a}
+.boton.principal{background:var(--lima);border-color:transparent;color:var(--tinta)}
+.boton.principal:hover{background:#e9f8c9}
+.filtros{display:flex;flex-wrap:wrap;gap:6px}
+.filtros button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border-radius:99px;border:1px solid #ffffff30;background:none;color:#fff;font:500 13px/1 var(--sans);cursor:pointer}
+.filtros button:hover{border-color:#ffffff80}
+.filtros i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.filtros [aria-pressed=true]{background:#fff;border-color:#fff;color:#17201b}
+.lista{flex:1;min-height:0;margin:0 -10px;padding:0;list-style:none;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+.lista button{display:flex;align-items:center;gap:12px;width:100%;padding:7px 10px;border:0;border-radius:12px;background:none;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.lista button:hover,.lista [aria-current=true]{background:#ffffff16}
+.lista .icono{flex:none;width:30px;height:30px}
+.lista b{display:block;font-weight:500;font-size:14px;line-height:1.25}
+.lista small{display:block;margin-top:2px;font-size:12px;opacity:.65}
+.nota{font-size:11.5px;opacity:.55}
+:is(.panel,.detalle,.controles) :focus-visible{outline:2px solid var(--lima);outline-offset:2px}
+
+/* Lugar elegido */
+.detalle{position:fixed;z-index:6;right:var(--borde-pagina);bottom:24px;width:min(340px,calc(100% - 2 * var(--borde-pagina)));box-sizing:border-box;padding:20px;border-radius:18px;background:#17201bf2;border:1px solid #ffffff24;box-shadow:0 18px 50px #0006;animation:entrar-betania .35s var(--curva)}
+.detalle .tipo{margin:0;color:var(--c,var(--lima));font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.detalle h2{margin:6px 36px 6px 0;font:500 21px/1.2 var(--sans)}
+.detalle p:not(.tipo){margin:0 0 14px;font-size:14px;opacity:.8}
+.cerrar{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:99px;background:none;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.cerrar:hover{background:#ffffff1a}
+
+.controles{position:fixed;z-index:5;right:var(--borde-pagina);top:calc(var(--alto-nav) + 4px);display:flex;flex-direction:column;gap:8px}
+.controles button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff40;background:var(--vidrio);color:#fff;font:300 24px/1 var(--sans);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.controles button:hover{background:#2a3830}
+.controles svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+
+.panel .creditos{margin-top:-8px;font-size:10.5px;line-height:1.4;opacity:.45}
+.carga{position:fixed;inset:0;z-index:2;display:grid;place-items:center;margin:0;background:#18211c;font:500 12px/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:0 24px;transition:opacity 1s,visibility 1s}
+.carga.fuera{opacity:0;visibility:hidden}
+
+@media (max-width:760px){
+  :root{--hoja:44vh;--hoja:44svh}
+  .panel{left:0;right:0;top:auto;bottom:0;width:auto;height:var(--hoja);gap:10px;padding:16px 16px 6px;border-radius:20px 20px 0 0;border-width:1px 0 0}
+  .panel h1{font-size:25px}
+  .boton{min-height:40px}
+  .filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+  .filtros button{flex:none}
+  .controles{top:auto;bottom:calc(var(--hoja) + 12px);right:12px}
+  .detalle{bottom:0;left:0;right:0;width:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+  .detalle h2{font-size:18px}
+}

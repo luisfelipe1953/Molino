@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Betania Residencial · Recorrido</title>
+  <script>
+    const lote = new URLSearchParams(location.search).get('lote');
+    location.replace(lote ? '../betania-360/?lote=' + encodeURIComponent(lote) : '../recorrido/');
+  </script>
+</head>
+<body>
+  <a href="../recorrido/">Ir al recorrido de Betania</a>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#282a25">
+  <title>Planos de la casa · Betania Residencial</title>
+  <link rel="icon" href="betania-360/img/logo.png">
+  <link rel="stylesheet" href="portal/betania.css?v=1">
+  <link rel="stylesheet" href="portal/estilos.css?v=7">
+  <link rel="stylesheet" href="portal/estudio.css?v=3">
+  <script defer src="portal/tipologias.js?v=7"></script>
+</head>
+<body>
+  <a class="saltar" href="#tipologias">Ir a los planos</a>
+  <header class="nav-betania " id="inicio">
+    <a class="sello" href="/" target="_top" aria-label="Urbanizadora El Molino, portada de Betania">El Molino<small>Urbanizadora</small></a>
+    <nav aria-label="Navegación principal">
+      <a href="/" target="_top">Recorrido</a>
+      <a href="/#plan" target="_top">Master plan</a>
+      <a href="/ubicacion/" target="_top">Ubicación</a>
+      <a href="/planos.html" target="_top" aria-current="page">Planos</a>
+      <a href="/betania-360/" target="_top" aria-label="Recorrido 360°">360°<span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <div class="banda casa">
+    <div class="envoltura">
+      <div><p class="sobrelinea">Betania Residencial · Jamundí</p>
+        <h1 id="titulo-tipologias">Planos de vivienda</h1>
+      </div>
+      <p class="descripcion">Recorre cada planta en 3D o consulta el plano con sus medidas aproximadas.</p>
+    </div>
+  </div>
+  <main>
+    <section class="tipologias envoltura" id="tipologias" aria-labelledby="titulo-tipologias">
+      <div class="pestanas" role="group" aria-label="Elige una tipología">
+        <button type="button" aria-pressed="true" aria-controls="tipo-unifamiliar">Casa unifamiliar</button>
+        <button type="button" aria-pressed="false" aria-controls="tipo-bifamiliar">Bifamiliar</button>
+        <button type="button" aria-pressed="false" aria-controls="tipo-local-altillo">Local con altillo</button>
+        <button type="button" aria-pressed="false" aria-controls="tipo-local-apto">Local con apartamento</button>
+      </div>
+      <div id="estudio" hidden>
+        <section class="datos-planta" aria-live="polite">
+          <p class="sobrelinea" id="indice-tipo"></p>
+          <h2 id="nombre-tipo"></h2>
+          <div class="niveles" role="group" aria-label="Elige una planta">
+            <button type="button" aria-pressed="false" hidden>Casa completa</button>
+            <button type="button" aria-pressed="true">Primer piso</button>
+            <button type="button" aria-pressed="false">Segundo piso</button>
+          </div>
+          <p id="ambientes"></p>
+          <dl class="cotas-tipo"><div><dt>Frente</dt><dd>6,70 m</dd></div><div><dt>Fondo</dt><dd id="fondo-tipo"></dd></div></dl>
+          <button type="button" class="accion-texto" id="ver-cotas">Ver plano con medidas <span aria-hidden="true">↗</span></button>
+        </section>
+        <section class="visor-planta" aria-label="Vista de la planta">
+          <div class="modos" role="group" aria-label="Representación de la planta">
+            <button type="button" id="modo-3d" aria-pressed="false" disabled><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D</button>
+            <button type="button" id="modo-2d" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 11h8V3m4 8h6m-10 5v5"/></svg>2D</button>
+          </div>
+          <canvas id="maqueta" tabindex="0" aria-label="Maqueta 3D. Arrastra o usa las flechas para girar. Usa más y menos para el zoom y Mayús con las flechas para desplazar." hidden></canvas>
+          <button id="dibujo" type="button" aria-label="Ampliar plano con medidas"><img alt=""></button>
+          <div class="utiles" role="group" aria-label="Herramientas de la vista">
+            <button type="button" id="expandir" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+            <button type="button" id="aumentar" aria-label="Acercar" title="Acercar">+</button>
+            <button type="button" id="reducir" aria-label="Alejar" title="Alejar">−</button>
+            <button type="button" id="encuadrar" aria-label="Restablecer vista" title="Restablecer vista"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+          </div>
+          <button id="girar" type="button" title="Girar maqueta"><svg viewBox="0 0 28 20"><path d="M10 15C5 14 2 12 2 9s6-5 12-5 12 2 12 5-4 5-10 6m4-4-4 4 5 2"/></svg>Arrastra para girar</button>
+          <small id="aviso-maqueta">Acabados y mobiliario ilustrativos</small>
+        </section>
+      </div>
+      <div class="tipo" id="tipo-unifamiliar">
+        <figure><a href="portal/planos/unifamiliar-1.svg"><img src="portal/planos/unifamiliar-1.svg" width="395" height="810" alt="Primer piso de la casa unifamiliar: patio, zona de ropas, cocina, comedor, sala de estar, estudio, baño, garaje y antejardín."></a><figcaption>Primer piso</figcaption></figure>
+        <figure><a href="portal/planos/unifamiliar-2.svg"><img src="portal/planos/unifamiliar-2.svg" width="395" height="810" alt="Segundo piso de la casa unifamiliar: alcoba principal con baño, sala de TV, baño, alcoba 2 con balcón y alcoba 3."></a><figcaption>Segundo piso</figcaption></figure>
+      </div>
+      <div class="tipo" id="tipo-bifamiliar" hidden>
+        <figure><a href="portal/planos/bifamiliar-1.svg"><img src="portal/planos/bifamiliar-1.svg" loading="lazy" width="395" height="810" alt="Apartamento del primer piso: dos alcobas, dos baños, cocina, comedor, sala, zona de ropas, patio, garaje y antejardín."></a><figcaption>Apartamento del primer piso</figcaption></figure>
+        <figure><a href="portal/planos/bifamiliar-2.svg"><img src="portal/planos/bifamiliar-2.svg" loading="lazy" width="395" height="810" alt="Apartamento del segundo piso: dos alcobas, dos baños, cocina, comedor, sala, estudio y zona de ropas, con escalera independiente."></a><figcaption>Apartamento del segundo piso</figcaption></figure>
+      </div>
+      <div class="tipo" id="tipo-local-altillo" hidden>
+        <figure><a href="portal/planos/local-altillo-1.svg"><img src="portal/planos/local-altillo-1.svg" loading="lazy" width="395" height="560" alt="Primer piso del local: espacio libre de 6,40 por 9,70 metros con escalera al altillo."></a><figcaption>Primer piso</figcaption></figure>
+        <figure><a href="portal/planos/local-altillo-2.svg"><img src="portal/planos/local-altillo-2.svg" loading="lazy" width="395" height="560" alt="Altillo de 6,40 por 4,41 metros sobre un espacio de doble altura."></a><figcaption>Altillo</figcaption></figure>
+      </div>
+      <div class="tipo" id="tipo-local-apto" hidden>
+        <figure><a href="portal/planos/local-apto-1.svg"><img src="portal/planos/local-apto-1.svg" loading="lazy" width="395" height="560" alt="Primer piso: local de 6,40 por 9,70 metros y entrada independiente a la escalera del apartamento."></a><figcaption>Local en el primer piso</figcaption></figure>
+        <figure><a href="portal/planos/local-apto-2.svg"><img src="portal/planos/local-apto-2.svg" loading="lazy" width="395" height="560" alt="Apartamento del segundo piso: sala-comedor, cocina, zona de ropas, alcoba principal con vestier y baño, alcoba 2 y otro baño."></a><figcaption>Apartamento en el segundo piso</figcaption></figure>
+      </div>
+    </section>
+  </main>
+  <dialog id="ampliacion" aria-labelledby="nombre-plano">
+    <div class="ficha-plano"><h2 id="nombre-plano"></h2>
+      <button type="button" id="zoom" aria-pressed="false">Ampliar</button>
+      <button type="button" id="cerrar-plano" aria-label="Cerrar plano" autofocus>×</button>
+    </div>
+    <div class="papel" tabindex="0"><img alt=""></div>
+    <div class="pie-plano"><button type="button" id="anterior">← Anterior</button><span id="pagina"></span><button type="button" id="siguiente">Siguiente →</button></div>
+  </dialog>
+  <footer class="envoltura"><a href="recursos/Brochure_Informativo_Betania.pdf">Brochure PDF ↗</a></footer>
+</body>
+</html>

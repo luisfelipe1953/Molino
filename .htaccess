@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Los enlaces viejos a un lote (/?lote=ID o /lotes.html?lote=ID) abren su ficha en el recorrido.
+RewriteCond %{QUERY_STRING} (^|&)lote=([^&]+) [NC]
+RewriteRule ^(lotes\.html)?$ /recorrido/#lote:%2 [NE,QSD,R=302,L]
+
+RewriteRule ^$ /recorrido/index.html [END]
+RewriteRule ^(index|lotes)\.html$ /recorrido/ [QSD,R=302,L]

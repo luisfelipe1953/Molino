@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1f1b">
+  <title>Betania Residencial · Recorrido</title>
+  <meta name="description" content="Recorre Betania Residencial desde el aire: master plan, lotes, parque, casas y vista 360°.">
+  <link rel="icon" href="../betania-360/img/logo.png">
+  <link rel="preload" as="font" href="/recorrido/fonts/Italiana.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/portal/betania.css?v=1">
+  <link rel="stylesheet" href="/recorrido/recorrido.css?v=28">
+  <script defer src="../betania-3d/data.js"></script>
+  <script defer src="/recorrido/masterplan-lotes.js?v=8"></script>
+  <script defer src="../betania-360/config.js"></script>
+  <script defer src="/recorrido/recorrido.js?v=46"></script>
+</head>
+<body data-escena="">
+  <div class="carga" id="carga" aria-hidden="true"><span>Betania</span></div>
+
+  <div class="escenario" aria-hidden="true">
+    <div class="lienzo" id="lienzo">
+      <img class="capa" id="capaA" alt="">
+      <img class="capa" id="capaB" alt="">
+      <svg class="lotes-capa" id="lotesCapa" viewBox="0 0 1672 944" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="pines" id="pines"></div>
+    </div>
+  </div>
+  <div class="imagen-relato">
+    <picture data-vista="portada">
+      <source media="(max-aspect-ratio:4/5)" srcset="/recorrido/media/betania-aerea-movil.webp">
+      <img src="/recorrido/media/betania-aerea.webp" alt="Vista aérea ilustrativa de Betania, con el parque y las viviendas entre cultivos de Río Claro" fetchpriority="high">
+    </picture>
+    <picture data-vista="calle" hidden>
+      <source media="(max-aspect-ratio:4/5)" srcset="/recorrido/media/betania-calle-movil.webp">
+      <img src="/recorrido/media/betania-calle.webp" alt="Calle arbolada de Betania con casas de dos pisos y antejardines" loading="lazy">
+    </picture>
+    <picture data-vista="fachada" hidden>
+      <source media="(max-aspect-ratio:4/5)" srcset="/recorrido/media/betania-fachada-movil.webp">
+      <img src="/recorrido/media/betania-fachada.webp" alt="Fachada clara con puerta de madera, ventanales y balcón de vidrio enmarcado en gris oscuro" loading="lazy">
+    </picture>
+    <video id="vuelo" muted playsinline preload="none" aria-hidden="true" hidden></video>
+    <video id="continuacion" muted playsinline preload="none" aria-hidden="true" hidden></video>
+  </div>
+  <div class="velo" aria-hidden="true"></div>
+
+  <header class="nav-betania nav-plano" id="inicio">
+    <a class="sello" href="#portada" aria-label="Urbanizadora El Molino, portada de Betania">El Molino<small>Urbanizadora</small></a>
+    <nav aria-label="Navegación principal">
+      <a href="#portada">Recorrido</a>
+      <a href="#plan" aria-current="page">Master plan</a>
+      <a href="/ubicacion/" target="_top">Ubicación</a>
+      <a href="/planos.html" target="_top">Planos</a>
+      <a href="#v360" aria-label="Recorrido 360°">360°<span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <header class="cabecera">
+    <a class="firma" href="#portada" aria-label="Urbanizadora El Molino, inicio">El Molino<small>Urbanizadora</small></a>
+    <nav class="vistas-recorrido rotulo" aria-label="Vistas del recorrido">
+      <a href="#portada">Vista aérea</a>
+      <a href="#calle">Calle</a>
+      <a href="#fachada">Fachada</a>
+    </nav>
+    <nav class="accesos rotulo" aria-label="Planos y visita virtual">
+      <a href="#plan">Master plan</a>
+      <a href="/ubicacion/">Ubicación</a>
+      <a href="/planos.html">Planos</a>
+      <a href="#v360" aria-label="Recorrido 360°">360° <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="primera-vista">
+      <button type="button" id="saltar" hidden>Omitir transición</button>
+      <section class="panel" id="panel"></section>
+      <button class="conmutar-plano" type="button" aria-expanded="true" aria-controls="panel">Ocultar ficha</button>
+      <button class="explorar rotulo" type="button" aria-controls="proyecto">
+        Explorar
+        <svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25"/><path d="M26 15v22M18 29l8 8 8-8"/></svg>
+      </button>
+    </div>
+    <article class="proyecto" id="proyecto" aria-labelledby="titulo-proyecto">
+      <section class="presentacion">
+        <div>
+          <p class="rotulo">El proyecto</p>
+          <h2 id="titulo-proyecto" tabindex="-1">Vivir en Betania</h2>
+          <p>En Río Claro, Jamundí, las calles arboladas de Betania conectan las viviendas con un parque central. Entre los árboles hay espacio para los juegos infantiles y una cancha múltiple.</p>
+          <p>Las casas de dos pisos tienen antejardín y balcón. Desde la calle se aprecian los tonos claros de las fachadas, los ventanales y las puertas de madera.</p>
+          <a class="enlace-vista rotulo" href="#calle">Ver desde la calle</a>
+        </div>
+        <picture>
+          <source media="(max-width:760px)" srcset="/recorrido/media/betania-fachada.webp">
+          <img loading="lazy" src="/recorrido/media/betania-fachada-movil.webp" alt="Detalle del balcón y el antejardín de una vivienda de Betania">
+        </picture>
+      </section>
+      <nav class="indice" aria-label="Información de Betania">
+        <p class="rotulo">Planos y recursos</p>
+        <a href="#plan"><small>01</small>Master plan</a>
+        <a href="/ubicacion/"><small>02</small>Ubicación y lugares cercanos</a>
+        <a href="/planos.html"><small>03</small>Planos de vivienda</a>
+        <a href="#v360"><small>04</small>Recorrido 360°</a>
+        <a href="/recursos/Brochure_Informativo_Betania.pdf" target="_blank" rel="noopener"><small>05</small>Brochure PDF</a>
+      </nav>
+      <footer>
+        <p>Imágenes ilustrativas, sujetas a cambios en el desarrollo del proyecto.</p>
+        <button class="subir rotulo" type="button">Volver arriba ↑</button>
+      </footer>
+    </article>
+  </main>
+
+  <a class="mini" id="mini" href="#plan" hidden aria-label="Volver al master plan">
+    <img src="/recorrido/media/masterplan-360-v8.webp" alt="" width="200" height="113" loading="lazy"><i id="mini-punto"></i><span>Master plan</span>
+  </a>
+
+  <a class="flecha" href="#lotesA" aria-label="Ir a Etapas 2 y 3"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Etapas 2 y 3</span></a>
+
+  <a class="flecha abajo" href="#lotesB" aria-label="Ir a Etapas 4 y 5"><span>Etapas 4 y 5</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+  <dialog class="visor360" id="visor360" aria-label="Recorrido 360°">
+    <div class="barra360"><a class="cerrar360" id="cerrar360" href="#portada" autofocus>Volver</a><span>Betania · 360°</span><nav><a href="#plan">Master plan</a><a href="/ubicacion/">Ubicación</a><a href="/planos.html">Planos</a></nav></div>
+    <iframe title="Recorrido 360° de Betania" allow="fullscreen; xr-spatial-tracking"></iframe>
+  </dialog>
+
+  <dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
+    <button class="ficha-cerrar" id="ficha-cerrar" type="button" aria-label="Cerrar">×</button>
+    <p class="ficha-etapa" id="ficha-etapa"></p>
+    <h2 id="ficha-titulo"></h2>
+    <dl id="ficha-datos"></dl>
+    <div class="ficha-acciones"><button class="boton principal" id="ficha-compartir" type="button">Compartir</button><a class="boton" id="ficha-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+    <p class="ficha-aviso" id="ficha-aviso" role="status"></p>
+  </dialog>
+
+  <p class="aviso">Imágenes ilustrativas, sujetas a cambios en el desarrollo del proyecto.</p>
+</body>
+</html>

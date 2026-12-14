@@ -1,0 +1,96 @@
+/* Mesa de maquetas */
+.banda.casa .envoltura{min-height:clamp(195px,25svh,330px);padding:calc(var(--alto-nav) + 12px) 0 clamp(21px,2.2vw,42px)}
+.tipologias{padding-top:0}
+.pestanas{margin:0;gap:clamp(24px,4vw,85px);border-color:#23251f36}
+.pestanas button{font-size:clamp(14px,1.17vw,18px);padding:clamp(16px,2.3vh,27px) 0;transition:border-color .3s,color .3s}
+#estudio:not([hidden])~.tipo{display:none}
+#estudio:not([hidden]){display:grid;grid-template-columns:clamp(270px,24vw,390px) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center;padding-top:clamp(20px,3.2vh,44px)}
+.datos-planta .sobrelinea{font-size:11px;color:var(--oliva);letter-spacing:.19em}
+.datos-planta h2{margin:16px 0 clamp(18px,3vh,34px);font-size:clamp(42px,3.75vw,72px);line-height:.99;text-wrap:balance}
+.niveles{display:flex;flex-wrap:wrap;gap:5px}
+.niveles button:first-child{flex-basis:100%}
+.niveles button{border:1px solid var(--piedra);padding:11px clamp(14px,1.3vw,24px);font-size:clamp(14px,1vw,18px);line-height:1.35;min-height:42px;flex:1;white-space:nowrap}
+.niveles button:hover{border-color:var(--carbon)}
+.niveles button[aria-pressed=true],.modos button[aria-pressed=true]{background:var(--carbon);color:white;border-color:var(--carbon)}
+#ambientes{color:var(--gris);font-weight:350;font-size:clamp(15px,1.19vw,20px);margin:clamp(16px,2.8vh,32px) 0;max-width:40ch;line-height:1.5}
+.cotas-tipo{border-block:1px solid var(--piedra);display:grid;grid-template-columns:1fr 1fr;padding:15px 0;margin:0}
+.cotas-tipo div+div{border-left:1px solid var(--piedra);padding-left:22%}
+.cotas-tipo dt{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gris)}
+.cotas-tipo dd{margin:2px 0 0;font-size:clamp(19px,1.5vw,26px);font-weight:350;line-height:1.15}
+#ver-cotas{margin:clamp(15px,3svh,36px) 0 0;padding:4px 0 7px}
+.visor-planta{isolation:isolate;position:relative;height:clamp(455px,59svh,840px);background:#fdfcf9;overflow:hidden}
+.volumen .visor-planta{background:radial-gradient(ellipse at 50% 30%,#f9f8f4,#e9e7e0 75%)}
+/* Nombres de los espacios sobre el piso que se está viendo */
+.rotulos{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#estudio:not(.volumen) .rotulos{display:none}
+.rotulos span{position:absolute;left:0;top:0;display:grid;justify-items:center;padding:3px 8px 4px;background:#fffdf8e8;box-shadow:0 1px 5px #2a211326;font:500 12px/1.25 var(--sans);color:var(--carbon);white-space:nowrap;opacity:0;transition:opacity .4s}
+.rotulos small{font-size:10.5px;font-weight:400;color:var(--gris);font-variant-numeric:tabular-nums}
+.rotulos.visibles span{opacity:1}
+.visor-planta svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+#maqueta,#dibujo{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline-offset:-2px}
+#maqueta:active{cursor:grabbing}
+#dibujo{background:white;padding:20px;cursor:zoom-in;touch-action:pan-y}
+#dibujo img{width:100%;height:100%;object-fit:contain}
+.utiles,.modos{position:absolute;z-index:2;top:18px;background:#fffdf9ef;display:flex;padding:3px;box-shadow:0 2px 12px #30281910;border:1px solid #372d1d15}
+.modos{left:18px}
+.utiles{right:18px;flex-direction:column}
+.utiles button,.modos button{display:flex;justify-content:center;align-items:center;height:38px}
+.modos button{padding:0 13px;font-size:14px;gap:7px}
+.utiles button{width:38px;font-size:24px;font-weight:300}
+.utiles button:hover,.modos button[aria-pressed=false]:not(:disabled):hover{background:#e8e5dc}
+.utiles button+button{border-top:1px solid #23251f20}
+#estudio:not(.volumen) :is(#girar,#aviso-maqueta,.utiles button:not(:first-child)){display:none}
+#girar,#aviso-maqueta{position:absolute;bottom:13px;color:#53554b;font-size:12px;display:flex;align-items:center;height:32px}
+#girar{left:20px;gap:8px}
+#girar svg{width:24px}
+#aviso-maqueta{right:20px}
+body:has(.expandido){overflow:hidden}
+#estudio.expandido{position:fixed;z-index:20;inset:0;background:var(--marfil);padding:3vw;overflow:auto}
+#estudio.expandido .visor-planta{height:calc(100dvh - 6vw)}
+.expandido #expandir svg{display:none}
+.expandido #expandir:before{content:"×"}
+@media(max-width:950px){
+  #estudio:not([hidden]){grid-template-columns:240px 1fr;gap:25px}
+  .niveles button{padding:10px}
+  .datos-planta h2{font-size:40px}
+  .pestanas{display:flex;gap:24px}
+}
+@media(max-width:760px){
+  .banda.casa .envoltura{padding-top:calc(var(--alto-nav) + 8px);min-height:164px}
+  .banda .descripcion{display:none}
+  .pestanas{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .pestanas button{min-height:42px;padding:10px 0;font-size:clamp(12px,3.5vw,16px)}
+  #estudio:not([hidden]){display:flex;flex-direction:column;align-items:stretch;gap:16px;padding-top:16px}
+  .datos-planta{display:contents}
+  .datos-planta .sobrelinea,.datos-planta h2{display:none}
+  .niveles{order:-2;flex-wrap:nowrap}
+  .niveles button:first-child{flex-basis:auto}
+  .niveles button{padding:10px 4px;font-size:clamp(12px,3.6vw,14px)}
+  .rotulos span{font-size:11px;padding:2px 6px 3px}
+  .rotulos small{font-size:9.5px}
+  .visor-planta{order:-1;height:clamp(362px,58svh,620px)}
+  #ambientes{max-width:52ch;margin:0}
+  #ver-cotas{margin:0;align-self:start}
+  .utiles,.modos{top:9px}
+  .utiles{right:9px;flex-direction:row}
+  .modos{left:9px}
+  .modos button{padding:0 9px;gap:4px;font-size:13px}
+  .utiles button,.modos button{height:34px}
+  .utiles button{width:clamp(26px,8vw,34px)}
+  .utiles button+button{border-top:none;border-left:1px solid #23251f20}
+  #girar,#aviso-maqueta{font-size:11px;bottom:5px}
+  #girar{left:10px;gap:3px}
+  #aviso-maqueta{right:10px}
+  #estudio.expandido{padding:8px;gap:8px}
+  .expandido :is(#ambientes,.cotas-tipo,#ver-cotas){display:none}
+  #estudio.expandido .visor-planta{height:calc(100dvh - 68px)}
+  #dibujo{padding:58px 12px 8px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  #estudio.expandido{display:grid;grid-template-columns:145px 1fr;gap:12px;padding:8px}
+  .expandido .datos-planta{display:block}
+  .expandido .niveles{flex-direction:column}
+  .expandido :is(#ambientes,.cotas-tipo,#ver-cotas,.sobrelinea){display:none}
+  .expandido .datos-planta h2{display:block;font-size:26px}
+  #estudio.expandido .visor-planta{order:0;height:calc(100dvh - 16px)}
+}
